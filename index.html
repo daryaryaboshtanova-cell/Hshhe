@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allergy Test</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:linear-gradient(180deg,#f7fbff,#eef7ff);
+overflow:hidden;
+height:100vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+h1{
+margin-top:25px;
+font-size:34px;
+color:#222;
+}
+
+.subtitle{
+margin-top:8px;
+color:#666;
+font-size:16px;
+}
+
+#board{
+position:relative;
+width:100%;
+flex:1;
+overflow:hidden;
+}
+
+.food{
+position:absolute;
+width:72px;
+height:72px;
+border-radius:50%;
+background:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:40px;
+box-shadow:0 8px 18px rgba(0,0,0,.15);
+transition:1.6s;
+}
+
+.highlight{
+border:5px solid red;
+animation:pulse 1s infinite;
+z-index:100;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+}
+
+50%{
+transform:scale(1.15);
+}
+
+100%{
+transform:scale(1);
+}
+
+}
+
+#finger{
+margin:20px;
+font-size:82px;
+cursor:pointer;
+user-select:none;
+transition:.2s;
+}
+
+#finger:active{
+transform:scale(.9);
+}
+
+#text{
+position:absolute;
+bottom:135px;
+width:100%;
+text-align:center;
+font-size:20px;
+font-weight:bold;
+color:#444;
+}
+
+@media(max-width:600px){
+
+.food{
+width:64px;
+height:64px;
+font-size:34px;
+}
+
+h1{
+font-size:30px;
+}
+
+#finger{
+font-size:74px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Allergy Test</h1>
+<div class="subtitle">Tap the fingerprint to scan</div>
+
+<div id="board">
+
+<div id="text"></div>
+
+</div>
+
+<div id="finger">🆔</div>
+
+<script>
+
+const items=[
+"🍎","🍌","🍓","🍊","🍉","🍇","🥕","🥒","🍅","🥦","🌽","🍍"
+];
+
+const board=document.getElementById("board");
+
+items.forEach((emoji,i)=>{
+
+let d=document.createElement("div");
+
+d.className="food";
+d.innerHTML=emoji;
+
+board.appendChild(d);
+
+randomPlace(d);
+
+});
+
+function randomPlace(el){
+
+const w=window.innerWidth-80;
+const h=window.innerHeight-260;
+
+el.style.left=Math.random()*w+"px";
+el.style.top=Math.random()*h+"px";
+
+}
+
+document.getElementById("finger").onclick=function(){
+
+document.getElementById("text").innerHTML="Scanning...";
+
+document.querySelectorAll(".food").forEach(el=>{
+
+randomPlace(el);
+
+});
+
+setTimeout(showResult,2200);
+
+}
+
+function showResult(){
+
+document.getElementById("text").innerHTML="Possible Allergens Detected";
+
+board.innerHTML='<div id="text">Possible Allergens Detected</div>';
+
+const banana=document.createElement("div");
+banana.className="food highlight";
+banana.innerHTML="🍌";
+
+banana.style.left="25%";
+banana.style.top="40%";
+
+const tomato=document.createElement("div");
+tomato.className="food highlight";
+tomato.innerHTML="🍅";
+
+tomato.style.left="60%";
+tomato.style.top="40%";
+
+board.appendChild(banana);
+board.appendChild(tomato);
+
+}
+
+</script>
+
+</body>
+</html>
